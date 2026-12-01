@@ -70,22 +70,26 @@ type AssessmentOS struct {
 
 // AssessmentDatastore represents a datastore document for an assessment
 type AssessmentDatastore struct {
-	Index           string  `json:"-"`
-	ID              string  `json:"-"`
-	AssessmentID    string  `json:"assessment_id"`
-	DatastoreIndex  int     `json:"datastore_index"`
-	DatastoreType   string  `json:"datastore_type"`
-	TotalCapacityGB int     `json:"total_capacity_gb"`
-	FreeCapacityGB  int     `json:"free_capacity_gb"`
-	Username        string  `json:"username"`
-	OrgID           string  `json:"org_id"`
-	OrgName         string  `json:"org_name,omitempty"`
-	OrgType         string  `json:"org_type,omitempty"`
-	PartnerID       *string `json:"partner_id,omitempty"`
-	VCenterID       string  `json:"vcenter_id"`
-	Status          string  `json:"status"`
-	CreatedAt       string  `json:"created_at"`
-	DeletedAt       *string `json:"deleted_at,omitempty"`
+	Index                  string  `json:"-"`
+	ID                     string  `json:"-"`
+	AssessmentID           string  `json:"assessment_id"`
+	DatastoreIndex         int     `json:"datastore_index"`
+	DatastoreType          string  `json:"datastore_type"`
+	FilesystemMajorVersion *int32  `json:"filesystem_major_version,omitempty"`
+	FilesystemType         *string `json:"filesystem_type,omitempty"`
+	ProtocolType           string  `json:"protocol_type,omitempty"`
+	Vendor                 string  `json:"vendor,omitempty"`
+	TotalCapacityGB        int     `json:"total_capacity_gb"`
+	FreeCapacityGB         int     `json:"free_capacity_gb"`
+	Username               string  `json:"username"`
+	OrgID                  string  `json:"org_id"`
+	OrgName                string  `json:"org_name,omitempty"`
+	OrgType                string  `json:"org_type,omitempty"`
+	PartnerID              *string `json:"partner_id,omitempty"`
+	VCenterID              string  `json:"vcenter_id"`
+	Status                 string  `json:"status"`
+	CreatedAt              string  `json:"created_at"`
+	DeletedAt              *string `json:"deleted_at,omitempty"`
 }
 
 // NewAssessment creates a new Assessment entity
