@@ -64,12 +64,15 @@ type Network struct {
 }
 
 type Datastore struct {
-	FreeCapacityGB  int     `json:"freeCapacityGB"`
-	HostId          *string `json:"hostId"`
-	Model           string  `json:"model,omitempty"`
-	TotalCapacityGB int     `json:"totalCapacityGB,omitempty"`
-	Type            string  `json:"type,omitempty"`
-	Vendor          string  `json:"vendor,omitempty"`
+	FilesystemMajorVersion *int32  `json:"filesystemMajorVersion,omitempty"`
+	FilesystemType         *string `json:"filesystemType,omitempty"`
+	FreeCapacityGB         int     `json:"freeCapacityGB"`
+	HostId                 *string `json:"hostId"`
+	Model                  string  `json:"model,omitempty"`
+	ProtocolType           string  `json:"protocolType,omitempty"`
+	TotalCapacityGB        int     `json:"totalCapacityGB,omitempty"`
+	Type                   string  `json:"type,omitempty"`
+	Vendor                 string  `json:"vendor,omitempty"`
 }
 
 type Host struct {

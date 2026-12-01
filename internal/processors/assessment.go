@@ -110,6 +110,10 @@ func buildDatastoreEntries(assessment *entity.Assessment, datastores []events.Da
 			assessment.CreatedAt,
 		)
 
+		doc.FilesystemMajorVersion = datastore.FilesystemMajorVersion
+		doc.FilesystemType = datastore.FilesystemType
+		doc.ProtocolType = datastore.ProtocolType
+		doc.Vendor = datastore.Vendor
 		doc.PartnerID = assessment.PartnerID
 		doc.OrgName = assessment.OrgName
 		doc.OrgType = assessment.OrgType
