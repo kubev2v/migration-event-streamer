@@ -44,6 +44,9 @@ type Assessment struct {
 	TotalClusters               *int    `json:"total_clusters,omitempty"`
 	TotalDatacenters            *int    `json:"total_datacenters,omitempty"`
 	TotalHosts                  int     `json:"total_hosts"`
+	TotalStandardNetworks       *int    `json:"total_standard_networks,omitempty"`
+	TotalDistributedNetworks    *int    `json:"total_distributed_networks,omitempty"`
+	TotalVLANsAndRanges         *int    `json:"total_vlans_and_ranges,omitempty"`
 	TotalVMs                    int     `json:"total_vms"`
 	TotalMigratable             int     `json:"total_migratable"`
 	TotalMigratableWithWarnings *int    `json:"total_migratable_with_warnings,omitempty"`

@@ -5,10 +5,17 @@ import (
 	"strings"
 	"time"
 
+	"go.uber.org/zap"
+
 	"github.com/kubev2v/migration-event-streamer/internal/entity"
 	"github.com/kubev2v/migration-event-streamer/pkg/events"
-	"go.uber.org/zap"
 )
+
+type assessmentNetworkTotals struct {
+	standard       *int
+	distributed    *int
+	vlansAndRanges *int
+}
 
 func AssessmentCreatedProcessor(_ context.Context, event events.AssessmentEventPayload) (entity.AssessmentCreatedResult, error) {
 	assessment := event.Assessment
@@ -44,8 +51,13 @@ func AssessmentCreatedProcessor(_ context.Context, event events.AssessmentEventP
 	doc.TotalMigratable = inventory.Data.Vms.TotalMigratable
 	doc.TotalMigratableWithWarnings = inventory.Data.Vms.TotalMigratableWithWarnings
 	doc.TotalWithSharedDisks = inventory.Data.Vms.TotalWithSharedDisks
-	datastoreEntities = buildDatastoreEntries(doc, inventory.Data.Infra.Datastores)
 
+	networkTotals := buildNetworkTotals(inventory.Data.Infra.Networks)
+	doc.TotalStandardNetworks = networkTotals.standard
+	doc.TotalDistributedNetworks = networkTotals.distributed
+	doc.TotalVLANsAndRanges = networkTotals.vlansAndRanges
+
+	datastoreEntities = buildDatastoreEntries(doc, inventory.Data.Infra.Datastores)
 	if inventory.Data.Vms.OsInfo != nil {
 		osEntities = buildOSEntries(doc, inventory.Data.Vms.OsInfo)
 	}
@@ -123,6 +135,39 @@ func buildDatastoreEntries(assessment *entity.Assessment, datastores []events.Da
 	}
 
 	return entries
+}
+
+func buildNetworkTotals(networks []events.Network) assessmentNetworkTotals {
+	if len(networks) == 0 {
+		return assessmentNetworkTotals{}
+	}
+
+	var standard, distributed int
+	reportedVLANs := make(map[string]struct{})
+
+	for _, network := range networks {
+		switch strings.ToLower(strings.TrimSpace(network.Type)) {
+		case "standard":
+			standard++
+		case "distributed", "dvswitch":
+			distributed++
+		default:
+			continue
+		}
+
+		vlan := strings.TrimSpace(network.VlanId)
+		if vlan != "" {
+			reportedVLANs[vlan] = struct{}{}
+		}
+	}
+
+	vlansAndRanges := len(reportedVLANs)
+
+	return assessmentNetworkTotals{
+		standard:       &standard,
+		distributed:    &distributed,
+		vlansAndRanges: &vlansAndRanges,
+	}
 }
 
 func normalizeAssessmentOrgName(orgName string) string {
